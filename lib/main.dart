@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:tasky/screens/auth/views/login_screen.dart';
+import 'package:tasky/screens/onboarding_screen.dart';
+import 'package:tasky/screens/splash_screen.dart';
 
 void main() {
   runApp(TaskyApp());
@@ -11,7 +14,8 @@ class TaskyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(appBar: AppBar(title: Text('tasky to do'))),
+      debugShowCheckedModeBanner: false,
+      home: OnboarrdingScreen(),
     );
   }
 }
