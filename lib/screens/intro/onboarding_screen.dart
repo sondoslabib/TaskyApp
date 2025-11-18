@@ -5,6 +5,7 @@ import 'package:tasky/screens/auth/views/login_screen.dart';
 
 class OnboarrdingScreen extends StatefulWidget {
   const OnboarrdingScreen({super.key});
+  static const String routeName = 'OnboarrdingScreen';
 
   @override
   State<OnboarrdingScreen> createState() => _OnboarrdingScreenState();

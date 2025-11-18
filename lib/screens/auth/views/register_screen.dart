@@ -1,10 +1,16 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:tasky/screens/auth/data/firebase/fbs_user.dart';
+import 'package:tasky/screens/auth/data/model/user_model.dart';
+import 'package:tasky/core/network/result_firebase.dart';
 import 'package:tasky/screens/auth/widgets/navigator_type_auth.dart';
-import 'package:tasky/utils/validator.dart';
-import 'package:tasky/widgets/text_form_field_widget.dart';
+import 'package:tasky/core/utils/app_state.dart';
+import 'package:tasky/core/utils/validator.dart';
+import 'package:tasky/core/utils/text_form_field_widget.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
+  static const String routeName = 'RegisterScreen';
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -95,16 +101,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 SizedBox(height: 5),
                 TextFormFieldWidget(
                   controller: confirmPassword,
-                  validator: Validator.validatePassword,
+                  validator: (text) {
+                    return Validator.validateConfirmPassword(
+                      text,
+                      password.text,
+                    );
+                  },
                   hintText: 'Enter password...',
                   isPassword: true,
                   obscureText: true,
                 ),
                 SizedBox(height: 70),
                 MaterialButton(
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {}
-                  },
+                  onPressed: onPressedRegister,
                   minWidth: double.infinity,
                   color: Color(0xff5F33E1),
                   shape: RoundedRectangleBorder(
@@ -133,5 +142,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
         },
       ),
     );
+  }
+
+  Future<void> onPressedRegister() async {
+    if (formKey.currentState!.validate()) {
+      AppState.loadingDialog(context);
+      final result = await FBAUser.registerUser(
+        UserModel(name: name.text, email: email.text, password: password.text),
+      );
+      switch (result) {
+        case SucessFB<UserModel>():
+          Navigator.of(context).pop();
+          name.clear();
+          email.clear();
+          password.clear();
+          confirmPassword.clear();
+          Navigator.of(context).pop();
+
+        case ErrorFB<UserModel>():
+          Navigator.of(context).pop();
+          AppState.errorDialog(context, error: result.errorMessage);
+      }
+    }
   }
 }

@@ -1,11 +1,20 @@
+import 'dart:developer';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:tasky/screens/auth/data/firebase/fbs_user.dart';
+import 'package:tasky/screens/auth/data/model/user_model.dart';
+import 'package:tasky/core/network/result_firebase.dart';
 import 'package:tasky/screens/auth/views/register_screen.dart';
 import 'package:tasky/screens/auth/widgets/navigator_type_auth.dart';
-import 'package:tasky/utils/validator.dart';
-import 'package:tasky/widgets/text_form_field_widget.dart';
+import 'package:tasky/screens/home/home_screen.dart';
+import 'package:tasky/core/utils/app_state.dart';
+import 'package:tasky/core/utils/validator.dart';
+import 'package:tasky/core/utils/text_form_field_widget.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+  static const String routeName = 'LoginScreen';
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -70,9 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 SizedBox(height: 100),
                 MaterialButton(
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {}
-                  },
+                  onPressed: onPressedLogin,
                   minWidth: double.infinity,
                   color: Color(0xff5F33E1),
                   shape: RoundedRectangleBorder(
@@ -104,5 +111,25 @@ class _LoginScreenState extends State<LoginScreen> {
         },
       ),
     );
+  }
+
+  Future<void> onPressedLogin() async {
+    AppState.loadingDialog(context);
+    if (formKey.currentState!.validate()) {
+      final result = await FBAUser.loginUser(
+        email: email.text,
+        password: password.text,
+      );
+      switch (result) {
+        case SucessFB<UserCredential>():
+          Navigator.of(context).pop();
+          email.clear();
+          password.clear();
+          Navigator.of(context).pushNamed(HomeScreen.routeName);
+        case ErrorFB<UserCredential>():
+          Navigator.of(context).pop();
+          AppState.errorDialog(context, error: result.errorMessage);
+      }
+    }
   }
 }

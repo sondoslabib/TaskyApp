@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tasky/screens/auth/views/login_screen.dart';
-import 'package:tasky/screens/onboarding_screen.dart';
-import 'package:tasky/screens/splash_screen.dart';
+import 'package:tasky/screens/auth/views/register_screen.dart';
+import 'package:tasky/screens/home/home_screen.dart';
+import 'package:tasky/screens/intro/onboarding_screen.dart';
+import 'package:tasky/screens/intro/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
@@ -19,7 +21,14 @@ class TaskyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: OnboarrdingScreen(),
+      initialRoute: SplashScreen.routeName,
+      routes: {
+        SplashScreen.routeName: (context) => SplashScreen(),
+        OnboarrdingScreen.routeName: (context) => OnboarrdingScreen(),
+        RegisterScreen.routeName: (context) => RegisterScreen(),
+        LoginScreen.routeName: (context) => LoginScreen(),
+        HomeScreen.routeName: (context) => HomeScreen(),
+      },
     );
   }
 }
