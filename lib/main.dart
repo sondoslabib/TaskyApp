@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tasky/screens/auth/views/login_screen.dart';
 import 'package:tasky/screens/auth/views/register_screen.dart';
-import 'package:tasky/screens/home/home_screen.dart';
+import 'package:tasky/screens/home/views/home_screen.dart';
 import 'package:tasky/screens/intro/onboarding_screen.dart';
 import 'package:tasky/screens/intro/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';

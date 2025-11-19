@@ -1,14 +1,11 @@
-import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:tasky/screens/auth/data/firebase/fbs_user.dart';
-import 'package:tasky/screens/auth/data/model/user_model.dart';
 import 'package:tasky/core/network/result_firebase.dart';
 import 'package:tasky/screens/auth/views/register_screen.dart';
 import 'package:tasky/screens/auth/widgets/navigator_type_auth.dart';
-import 'package:tasky/screens/home/home_screen.dart';
-import 'package:tasky/core/utils/app_state.dart';
+import 'package:tasky/screens/home/views/home_screen.dart';
+import 'package:tasky/core/utils/app_dialog.dart';
 import 'package:tasky/core/utils/validator.dart';
 import 'package:tasky/core/utils/text_form_field_widget.dart';
 
