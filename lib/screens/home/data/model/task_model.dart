@@ -25,12 +25,15 @@ class TaskModel {
   int? priority;
   bool? isCompleted;
 
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'description': description,
-    'date': date!.microsecondsSinceEpoch,
-    'priority': priority,
-    'isCompleted': isCompleted,
-  };
+  Map<String, dynamic> toJson() {
+    final DateTime justDate = DateTime(date!.year, date!.month, date!.day);
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'date': justDate.millisecondsSinceEpoch,
+      'priority': priority,
+      'isCompleted': isCompleted,
+    };
+  }
 }

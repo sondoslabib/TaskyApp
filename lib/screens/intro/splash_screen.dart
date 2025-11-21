@@ -28,13 +28,13 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             FadeInLeft(
-              duration: Duration(milliseconds: 900),
+              duration: Duration(seconds: 2),
               child: Image.asset('assets/icons/task_icon.png'),
             ),
             BounceInDown(
               from: 50,
-              delay: Duration(milliseconds: 900),
-              duration: Duration(milliseconds: 700),
+              delay: Duration(seconds: 2),
+              duration: Duration(seconds: 1),
               child: Image.asset('assets/icons/y_icon.png'),
             ),
           ],

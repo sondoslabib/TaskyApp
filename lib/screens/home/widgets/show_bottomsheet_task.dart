@@ -66,7 +66,6 @@ class _ShowModalButtonSheetTaskState extends State<ShowModalButtonSheetTask> {
                       builder: (context) => AlertDialogCustomWidget(
                         onTap: (index) {
                           priorityIndex = index;
-                          print(priorityIndex);
                         },
                       ),
                     );

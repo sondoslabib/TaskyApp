@@ -73,6 +73,7 @@ class _AlertDialogCustomWidgetState extends State<AlertDialogCustomWidget> {
                   color: Color(0xff5F33E1),
                   elevation: 0,
                   height: 45,
+
                   child: Text(
                     'Save',
                     style: TextStyle(
